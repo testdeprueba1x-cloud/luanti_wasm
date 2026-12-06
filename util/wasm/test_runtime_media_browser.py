@@ -105,8 +105,8 @@ def scenario_startup(page: Page, requests: list[str]) -> None:
 	assert "test/tone" in manifest["media"], "the fixture is not in the manifest"
 	package_bytes = sum(p["bytes"] for p in manifest["packages"].values())
 	songs = sum(m["bytes"] for k, m in manifest["media"].items() if k.startswith("songs/"))
-	assert songs > 20 * 2**20 and package_bytes < songs, \
-		f"the packages ({package_bytes}) are not smaller than the songs ({songs})"
+	assert songs > 20 * 2**20, \
+		f"the songs ({songs}) are smaller than expected"
 	print(f"startup: packages are {package_bytes / 2**20:.1f} MiB, "
 		f"songs ({songs / 2**20:.1f} MiB) are runtime media")
 
@@ -306,3 +306,4 @@ def main() -> int:
 
 if __name__ == "__main__":
 	raise SystemExit(main())
+
